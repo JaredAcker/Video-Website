@@ -7,62 +7,113 @@ const progressBar = document.querySelector('.progress-bar');
 
 let currentIndex = 0;
 let autoplay;
+let videoPlaying = false;
 
-function showSlide(index) {
+function stopAutoplay() {
+    clearInterval(autoplay);
+}
 
-    // Pause videos when switching slides
+function startAutoplay() {
+    stopAutoplay();
+
+    if (!videoPlaying) {
+        autoplay = setInterval(() => {
+            nextSlide();
+        }, 12000);
+    }
+}
+
+function resetAutoplay() {
+    stopAutoplay();
+
+    if (!videoPlaying) {
+        startAutoplay();
+    }
+}
+
+function setupVimeoPlayers() {
     slides.forEach((slide) => {
         const iframe = slide.querySelector('iframe');
 
-        if (iframe) {
-            iframe.src = iframe.src;
+        if (
+            iframe &&
+            iframe.src.includes('player.vimeo.com')
+        ) {
+            const player = new Vimeo.Player(iframe);
+
+            player.on('play', () => {
+                videoPlaying = true;
+                stopAutoplay();
+            });
+
+            player.on('pause', () => {
+                videoPlaying = false;
+                startAutoplay();
+            });
+
+            player.on('ended', () => {
+                videoPlaying = false;
+                startAutoplay();
+            });
+        }
+    });
+}
+
+function showSlide(index) {
+
+    stopAutoplay();
+
+    // Pause the previous video
+    slides.forEach((slide) => {
+        const iframe = slide.querySelector('iframe');
+
+        if (iframe && iframe.src.includes('player.vimeo.com')) {
+            const player = new Vimeo.Player(iframe);
+            player.pause().catch(() => {});
         }
 
         slide.classList.remove('active');
     });
 
-    // Activate selected video
-    slides[index].classList.add('active');
+    currentIndex = index;
 
-    // Update slide counter
-    currentSlide.textContent = String(index + 1).padStart(2, '0');
+    // Activate selected video
+    slides[currentIndex].classList.add('active');
+
+    // Update counter
+    currentSlide.textContent =
+        String(currentIndex + 1).padStart(2, '0');
 
     // Update progress bar
     progressBar.style.width =
-        `${((index + 1) / slides.length) * 100}%`;
+        `${((currentIndex + 1) / slides.length) * 100}%`;
+
+    // Give the new slide time to become active
+    setTimeout(() => {
+        startAutoplay();
+    }, 500);
 }
 
 function nextSlide() {
-    currentIndex = (currentIndex + 1) % slides.length;
-    showSlide(currentIndex);
+    showSlide((currentIndex + 1) % slides.length);
 }
 
 function prevSlide() {
-    currentIndex =
-        (currentIndex - 1 + slides.length) % slides.length;
-
-    showSlide(currentIndex);
+    showSlide(
+        (currentIndex - 1 + slides.length) % slides.length
+    );
 }
 
 nextBtn.addEventListener('click', () => {
+    videoPlaying = false;
     nextSlide();
-    resetAutoplay();
 });
 
 prevBtn.addEventListener('click', () => {
+    videoPlaying = false;
     prevSlide();
-    resetAutoplay();
 });
 
-// Automatically rotate every 12 seconds
-function startAutoplay() {
-    autoplay = setInterval(nextSlide, 12000);
-}
-
-function resetAutoplay() {
-    clearInterval(autoplay);
-    startAutoplay();
-}
-
+// Initialize carousel
+setupVimeoPlayers();
 showSlide(currentIndex);
-startAutoplay();
