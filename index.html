@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jared Acker - Video Production Portfolio">
+    <title>Jared Acker | Video Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="hero">
+        <nav class="navigation">
+            <a href="#" class="logo">JA.</a>
+            <div class="nav-links">
+                <a href="#work">WORK</a>
+                <a href="#about">ABOUT</a>
+                <a href="mailto:your@email.com">CONTACT</a>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <p class="eyebrow">VIDEOGRAPHER · DIRECTOR · STORYTELLER</p>
+            <h1>Jared <span>Acker.</span></h1>
+            <p class="tagline">Stories worth watching.</p>
+        </div>
+
+        <div class="hero-bottom">
+            <span>INDEPENDENT VIDEO PRODUCTION</span>
+            <span>EST. 2017</span>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="work-section" id="work">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">A COLLECTION OF WORK</p>
+                    <h2>Selected <em>Projects</em></h2>
+                </div>
+                <p class="project-count">01 — 03</p>
+            </div>
+
+            <div class="carousel">
+
+                <div class="video-container">
+                    <div class="video-slide active">
+                        <iframe
+                            src="https://www.youtube.com/embed/VIDEO_ID_1"
+                            title="Featured Video 1"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <div class="video-slide">
+                        <iframe
+                            src="https://www.youtube.com/embed/VIDEO_ID_2"
+                            title="Featured Video 2"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <div class="video-slide">
+                        <iframe
+                            src="https://www.youtube.com/embed/VIDEO_ID_3"
+                            title="Featured Video 3"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="carousel-controls">
+                    <div class="slide-info">
+                        <span class="current-slide">01</span>
+                        <span class="slide-divider">/</span>
+                        <span>03</span>
+                    </div>
+
+                    <div class="carousel-buttons">
+                        <button id="prevBtn" aria-label="Previous video">
+                            ←
+                        </button>
+                        <button id="nextBtn" aria-label="Next video">
+                            →
+                        </button>
+                    </div>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-bar"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="about-section" id="about">
+            <p class="eyebrow">BEHIND THE CAMERA</p>
+            <h2>Good stories deserve<br>
+                <em>good storytelling.</em>
+            </h2>
+            <p>
+                I'm Jared, an independent videographer and filmmaker
+                passionate about creating meaningful visual stories.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <span>© 2026 JARED ACKER</span>
+        <span>MADE WITH INTENTION.</span>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
