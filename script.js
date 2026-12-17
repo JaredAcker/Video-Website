@@ -8,6 +8,7 @@ const progressBar = document.querySelector('.progress-bar');
 let currentIndex = 0;
 let autoplay;
 let videoPlaying = false;
+let carouselPaused = false;
 
 function stopAutoplay() {
     clearInterval(autoplay);
@@ -16,18 +17,10 @@ function stopAutoplay() {
 function startAutoplay() {
     stopAutoplay();
 
-    if (!videoPlaying) {
+    if (!carouselPaused) {
         autoplay = setInterval(() => {
-            nextSlide();
+            showSlide((currentIndex + 1) % slides.length);
         }, 12000);
-    }
-}
-
-function resetAutoplay() {
-    stopAutoplay();
-
-    if (!videoPlaying) {
-        startAutoplay();
     }
 }
 
@@ -43,27 +36,17 @@ function setupVimeoPlayers() {
 
             player.on('play', () => {
                 videoPlaying = true;
+                carouselPaused = true;
                 stopAutoplay();
-            });
-
-            player.on('pause', () => {
-                videoPlaying = false;
-                startAutoplay();
-            });
-
-            player.on('ended', () => {
-                videoPlaying = false;
-                startAutoplay();
             });
         }
     });
 }
 
 function showSlide(index) {
-
     stopAutoplay();
 
-    // Pause the previous video
+    // Pause any currently playing Vimeo video
     slides.forEach((slide) => {
         const iframe = slide.querySelector('iframe');
 
@@ -76,11 +59,9 @@ function showSlide(index) {
     });
 
     currentIndex = index;
-
-    // Activate selected video
     slides[currentIndex].classList.add('active');
 
-    // Update counter
+    // Update slide counter
     currentSlide.textContent =
         String(currentIndex + 1).padStart(2, '0');
 
@@ -88,10 +69,10 @@ function showSlide(index) {
     progressBar.style.width =
         `${((currentIndex + 1) / slides.length) * 100}%`;
 
-    // Give the new slide time to become active
-    setTimeout(() => {
+    // Only resume if nobody has started a video
+    if (!carouselPaused) {
         startAutoplay();
-    }, 500);
+    }
 }
 
 function nextSlide() {
@@ -114,6 +95,6 @@ prevBtn.addEventListener('click', () => {
     prevSlide();
 });
 
-// Initialize carousel
+// Initialize
 setupVimeoPlayers();
 showSlide(currentIndex);
