@@ -1,30 +1,40 @@
 const videos = [
     {
         id: "459020388",
-        category: "VIDEO PRODUCTION"
+        category: "Demo Reel"
     },
     {
         id: "914176777",
-        category: "VIDEO PRODUCTION"
+        category: "Inbound Video Marketing"
     },
     {
         id: "1256272413",
-        category: "VIDEO PRODUCTION"
+        category: "Foundations// David Root"
     },
     {
         id: "499296379",
-        category: "VIDEO PRODUCTION"
+        category: "Coldwell Banker"
     },
     {
         id: "499291573",
-        category: "VIDEO PRODUCTION"
+        category: "Hype In The Down Time"
     },
     {
         id: "499297480",
-        category: "VIDEO PRODUCTION"
+        category: "Native"
+    },
+    {
+        id: "1256494212",
+        category: "Momentum Promo"
+    },
+    {
+        id: "1256495670",
+        category: "Momentum Urban Center"
+    },
+    {
+        id: "1256496994",
+        category: "Momentum Travel Teams"
     }
-
-
 
     // Add more videos here!
 ];
