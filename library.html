@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jared Acker - Video Production Library">
+    <title>Jared Acker | Video Library</title>
+
+    <link rel="stylesheet" href="library.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+
+    <script src="https://player.vimeo.com/api/player.js"></script>
+</head>
+
+<body>
+
+    <header class="library-header">
+
+        <nav class="navigation">
+            <a href="index.html" class="logo">JA.</a>
+
+            <div class="nav-links">
+                <a href="index.html">PORTFOLIO</a>
+                <a href="mailto:jaredacker1@gmail.com">CONTACT</a>
+            </div>
+        </nav>
+
+        <div class="library-intro">
+            <p class="eyebrow">A COLLECTION OF WORK</p>
+            <h1>Video <em>Library.</em></h1>
+            <p class="library-description">
+                A collection of projects, stories, and everything
+                in between.
+            </p>
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="library-section">
+
+            <div class="library-grid" id="libraryGrid">
+
+                <!-- Videos are automatically added here by JavaScript -->
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FULLSCREEN VIDEO PLAYER -->
+
+    <div class="video-modal" id="videoModal">
+
+        <button class="close-video" id="closeVideo"
+                aria-label="Close video">
+            &times;
+        </button>
+
+        <div class="modal-video-container" id="modalVideoContainer">
+        </div>
+
+    </div>
+
+    <footer>
+        <span>© 2026 JARED ACKER</span>
+        <span>MADE WITH INTENTION.</span>
+    </footer>
+
+    <script src="library.js"></script>
+
+</body>
+</html>
