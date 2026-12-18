@@ -228,6 +228,47 @@ body {
     transition: width .5s ease;
 }
 
+/* LIBRARY BUTTON */
+
+.library-link {
+    display: flex;
+    justify-content: center;
+    margin-top: 55px;
+}
+
+.library-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 28px;
+
+    border: 1px solid #444;
+    color: var(--foreground);
+    text-decoration: none;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    transition: all .3s ease;
+}
+
+.library-button span {
+    color: var(--accent);
+    font-size: 18px;
+    transition: transform .3s ease;
+}
+
+.library-button:hover {
+    background: var(--foreground);
+    color: var(--background);
+    border-color: var(--foreground);
+}
+
+.library-button:hover span {
+    color: var(--background);
+    transform: translateX(5px);
+}
+
 /* ABOUT */
 
 .about-section {
